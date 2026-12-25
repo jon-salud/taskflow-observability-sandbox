@@ -1,0 +1,27 @@
+{
+  "name": "taskflow-observability-sandbox",
+  "version": "1.0.0",
+  "license": "MIT",
+  "private": true,
+  "description": "Zero-API-key dual-stack Python and TypeScript AI & Agentic Observability sandbox (OTel GenAI, Phoenix, Langfuse, OpenLIT, MCP tracing, and R3 trace security).",
+  "type": "module",
+  "engines": {
+    "node": ">=22.0.0"
+  },
+  "scripts": {
+    "doctor": "node scripts/doctor.mjs",
+    "typecheck": "tsc --noEmit",
+    "test": "vitest run",
+    "verify:faults": "node scripts/verify_fault_detection.mjs"
+  },
+  "dependencies": {
+    "@opentelemetry/api": "^1.10.0",
+    "@opentelemetry/sdk-trace": "^3.2.0",
+    "zod": "^4.6.7"
+  },
+  "devDependencies": {
+    "@types/node": "^24.0.0",
+    "typescript": "^5.9.3",
+    "vitest": "^5.1.2"
+  }
+}

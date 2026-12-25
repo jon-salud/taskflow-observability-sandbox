@@ -1,0 +1,55 @@
+receivers:
+  otlp:
+    protocols:
+      grpc:
+        endpoint: 0.0.0.0:4317
+      http:
+        endpoint: 0.0.0.0:4318
+
+processors:
+  # R3 warning: transformprocessor defaults often show `error_mode: ignore`.
+  # In R3 pipelines, verify redaction in pre-export SDK guards (fail-closed)
+  # AND test collector scrubbing explicitly before allowing export.
+  redaction/genai:
+    allow_all_keys: false
+    allowed_keys:
+      - gen_ai.operation.name
+      - gen_ai.provider.name
+      - gen_ai.request.model
+      - gen_ai.response.finish_reasons
+      - gen_ai.response.time_to_first_chunk
+      - gen_ai.usage.input_tokens
+      - gen_ai.usage.output_tokens
+      - gen_ai.conversation.id
+      - gen_ai.retrieval.top_k
+      - mcp.method.name
+      - mcp.protocol.version
+      - mcp.session.id
+      - tenant.id
+      - error.type
+    blocked_values:
+      - "sk-(?:live|test)-[A-Za-z0-9]{12,}"
+      - "Bearer\\s+[A-Za-z0-9._-]{12,}"
+      - "[A-Za-z0-9._%+-]+@[A-Za-z0-9.-]+\\.[A-Za-z]{2,}"
+    summary: debug
+
+  batch:
+    timeout: 1s
+
+exporters:
+  otlphttp/phoenix:
+    endpoint: http://phoenix:6006
+  debug:
+    verbosity: basic
+
+extensions:
+  health_check:
+    endpoint: 0.0.0.0:13133
+
+service:
+  extensions: [health_check]
+  pipelines:
+    traces:
+      receivers: [otlp]
+      processors: [redaction/genai, batch]
+      exporters: [otlphttp/phoenix, debug]

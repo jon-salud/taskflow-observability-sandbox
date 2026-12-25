@@ -1,0 +1,21 @@
+[build-system]
+requires = ["setuptools>=68"]
+build-backend = "setuptools.build_meta"
+
+[project]
+name = "taskflow-observability-sandbox"
+version = "1.0.0"
+license = { text = "MIT" }
+description = "Zero-API-key dual-stack Python and TypeScript sandbox for AI & Agentic Observability (OTel GenAI spans, RAG debugging, MCP loop tracing, Langfuse datasets, CI eval gates, and R3 trace redaction)."
+requires-python = ">=3.12"
+dependencies = [
+  "opentelemetry-api>=1.46.0,<2.0",
+  "opentelemetry-sdk>=1.46.2,<2.0",
+  "pydantic>=2.10.0,<3.0",
+  "pytest>=9.0.0,<10.0",
+]
+
+[tool.pytest.ini_options]
+pythonpath = ["py/src"]
+testpaths = ["py/tests"]
+addopts = "-ra"

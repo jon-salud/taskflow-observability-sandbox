@@ -1,0 +1,58 @@
+{
+  "resourceSpans": [
+    {
+      "resource": {
+        "attributes": [
+          { "key": "service.name", "value": { "stringValue": "taskflow-support-agent" } },
+          { "key": "tenant.id", "value": { "stringValue": "tenant-acme" } }
+        ]
+      },
+      "scopeSpans": [
+        {
+          "scope": { "name": "taskflow_obs", "version": "1.0.0" },
+          "spans": [
+            {
+              "traceId": "7f9c24a1b8e34d019a2c44e9d1001122",
+              "spanId": "aa00000000000001",
+              "name": "invoke_agent taskflow-support",
+              "kind": 2,
+              "startTimeUnixNano": "1766640100000000000",
+              "endTimeUnixNano": "1766640101850000000",
+              "attributes": [
+                { "key": "gen_ai.operation.name", "value": { "stringValue": "invoke_agent" } },
+                { "key": "gen_ai.provider.name", "value": { "stringValue": "mock-openai" } },
+                { "key": "gen_ai.conversation.id", "value": { "stringValue": "conv-trunc-002" } },
+                { "key": "http.response.status_code", "value": { "intValue": "200" } },
+                { "key": "taskflow.response.truncated", "value": { "stringValue": "{\"summary\":\"Your invoice #8812 qualifies for a partial" } }
+              ],
+              "status": { "code": 1 }
+            },
+            {
+              "traceId": "7f9c24a1b8e34d019a2c44e9d1001122",
+              "spanId": "aa00000000000002",
+              "parentSpanId": "aa00000000000001",
+              "name": "chat gpt-4o-mini",
+              "kind": 3,
+              "startTimeUnixNano": "1766640100080000000",
+              "endTimeUnixNano": "1766640101810000000",
+              "attributes": [
+                { "key": "gen_ai.operation.name", "value": { "stringValue": "chat" } },
+                { "key": "gen_ai.provider.name", "value": { "stringValue": "mock-openai" } },
+                { "key": "gen_ai.request.model", "value": { "stringValue": "gpt-4o-mini" } },
+                { "key": "gen_ai.request.max_tokens", "value": { "intValue": "64" } },
+                { "key": "gen_ai.usage.input_tokens", "value": { "intValue": "512" } },
+                { "key": "gen_ai.usage.output_tokens", "value": { "intValue": "64" } },
+                { "key": "gen_ai.response.time_to_first_chunk", "value": { "doubleValue": 0.41 } },
+                {
+                  "key": "gen_ai.response.finish_reasons",
+                  "value": { "arrayValue": { "values": [{ "stringValue": "length" }] } }
+                }
+              ],
+              "status": { "code": 1 }
+            }
+          ]
+        }
+      ]
+    }
+  ]
+}

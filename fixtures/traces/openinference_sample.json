@@ -1,0 +1,29 @@
+{
+  "convention": "openinference",
+  "spans": [
+    {
+      "trace_id": "11112222333344445555666677778888",
+      "span_id": "dd00000000000001",
+      "parent_span_id": null,
+      "name": "TaskFlowSupportChain",
+      "attributes": {
+        "openinference.span.kind": "AGENT",
+        "session.id": "sess-oi-101"
+      }
+    },
+    {
+      "trace_id": "11112222333344445555666677778888",
+      "span_id": "dd00000000000002",
+      "parent_span_id": "dd00000000000001",
+      "name": "OpenAIChatCompletion",
+      "attributes": {
+        "openinference.span.kind": "LLM",
+        "llm.model_name": "gpt-4o-mini",
+        "llm.provider": "openai",
+        "llm.token_count.prompt": 480,
+        "llm.token_count.completion": 95,
+        "llm.token_count.total": 575
+      }
+    }
+  ]
+}

@@ -1,0 +1,125 @@
+services:
+  otel-collector:
+    image: otel/opentelemetry-collector-contrib:0.145.0
+    profiles: ["otel", "phoenix", "openlit"]
+    command: ["--config=/etc/otelcol-contrib/config.yaml"]
+    volumes:
+      - ./otel/collector-config.yaml:/etc/otelcol-contrib/config.yaml:ro
+    ports:
+      - "4317:4317"
+      - "4318:4318"
+      - "13133:13133"
+
+  phoenix:
+    image: arizephoenix/phoenix:version-23.2.0
+    profiles: ["phoenix"]
+    environment:
+      PHOENIX_WORKING_DIR: /data
+      PHOENIX_PORT: "6006"
+      PHOENIX_GRPC_PORT: "4319"
+    ports:
+      - "6006:6006"
+      - "4319:4319"
+    volumes:
+      - phoenix_data:/data
+
+  openlit-clickhouse:
+    image: clickhouse/clickhouse-server:24.4.1
+    profiles: ["openlit"]
+    environment:
+      CLICKHOUSE_DB: openlit
+      CLICKHOUSE_USER: default
+      CLICKHOUSE_PASSWORD: openlit-local-dev
+    volumes:
+      - openlit_ch_data:/var/lib/clickhouse
+
+  openlit-nats:
+    image: nats:2.10-alpine
+    profiles: ["openlit"]
+
+  openlit:
+    image: ghcr.io/openlit/openlit:2.2.0
+    profiles: ["openlit"]
+    depends_on:
+      - openlit-clickhouse
+      - openlit-nats
+    environment:
+      INIT_DB_HOST: openlit-clickhouse
+      INIT_DB_PORT: "8123"
+      INIT_DB_DATABASE: openlit
+      INIT_DB_USERNAME: default
+      INIT_DB_PASSWORD: openlit-local-dev
+      NATS_URL: nats://openlit-nats:4222
+      PORT: "3000"
+    ports:
+      - "3000:3000"
+
+  # Langfuse v4 full stack (recommended 4 vCPU / 16 GiB RAM; keep opt-in for local Docker,
+  # and use fixtures/datasets/langfuse_regression_baseline.json in 2-core Codespaces).
+  langfuse-postgres:
+    image: postgres:16-alpine
+    profiles: ["langfuse"]
+    environment:
+      POSTGRES_USER: postgres
+      POSTGRES_PASSWORD: langfuse-local-dev
+      POSTGRES_DB: langfuse
+    volumes:
+      - langfuse_pg_data:/var/lib/postgresql/data
+
+  langfuse-clickhouse:
+    image: clickhouse/clickhouse-server:24.4.1
+    profiles: ["langfuse"]
+    environment:
+      CLICKHOUSE_DB: default
+      CLICKHOUSE_USER: clickhouse
+      CLICKHOUSE_PASSWORD: langfuse-local-dev
+    volumes:
+      - langfuse_ch_data:/var/lib/clickhouse
+
+  langfuse-redis:
+    image: redis:7-alpine
+    profiles: ["langfuse"]
+
+  langfuse-web:
+    image: langfuse/langfuse:4.104.0
+    profiles: ["langfuse"]
+    depends_on:
+      - langfuse-postgres
+      - langfuse-clickhouse
+      - langfuse-redis
+    environment:
+      DATABASE_URL: postgresql://postgres:langfuse-local-dev@langfuse-postgres:5432/langfuse
+      DIRECT_URL: postgresql://postgres:langfuse-local-dev@langfuse-postgres:5432/langfuse
+      CLICKHOUSE_URL: http://langfuse-clickhouse:8123
+      CLICKHOUSE_USER: clickhouse
+      CLICKHOUSE_PASSWORD: langfuse-local-dev
+      REDIS_HOST: langfuse-redis
+      REDIS_PORT: "6379"
+      NEXTAUTH_SECRET: local-dev-only-nextauth-secret
+      SALT: local-dev-only-salt
+      NEXTAUTH_URL: http://localhost:3100
+      PORT: "3100"
+    ports:
+      - "3100:3100"
+
+  langfuse-worker:
+    image: langfuse/langfuse-worker:4.104.0
+    profiles: ["langfuse"]
+    depends_on:
+      - langfuse-postgres
+      - langfuse-clickhouse
+      - langfuse-redis
+    environment:
+      DATABASE_URL: postgresql://postgres:langfuse-local-dev@langfuse-postgres:5432/langfuse
+      DIRECT_URL: postgresql://postgres:langfuse-local-dev@langfuse-postgres:5432/langfuse
+      CLICKHOUSE_URL: http://langfuse-clickhouse:8123
+      CLICKHOUSE_USER: clickhouse
+      CLICKHOUSE_PASSWORD: langfuse-local-dev
+      REDIS_HOST: langfuse-redis
+      REDIS_PORT: "6379"
+
+volumes:
+  phoenix_data:
+  openlit_ch_data:
+  langfuse_pg_data:
+  langfuse_ch_data:

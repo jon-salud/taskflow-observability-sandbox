@@ -1,0 +1,51 @@
+{
+  "dataset_name": "taskflow-observability-regression-v1",
+  "prompt_versions": {
+    "v1": {
+      "mean_faithfulness": 0.92,
+      "mean_relevance": 0.90,
+      "mean_tool_selection": 0.95,
+      "mean_total_tokens": 780
+    },
+    "v2_healthy": {
+      "mean_faithfulness": 0.93,
+      "mean_relevance": 0.91,
+      "mean_tool_selection": 0.96,
+      "mean_total_tokens": 810
+    },
+    "v2_faithfulness_drop": {
+      "mean_faithfulness": 0.68,
+      "mean_relevance": 0.72,
+      "mean_tool_selection": 0.90,
+      "mean_total_tokens": 790
+    },
+    "v2_token_spike": {
+      "mean_faithfulness": 0.91,
+      "mean_relevance": 0.89,
+      "mean_tool_selection": 0.95,
+      "mean_total_tokens": 1020
+    }
+  },
+  "judge_calibration_pairs": [
+    { "id": "cal-01", "human_score": 5, "judge_score": 5, "judge_swapped_score": 5 },
+    { "id": "cal-02", "human_score": 4, "judge_score": 4, "judge_swapped_score": 4 },
+    { "id": "cal-03", "human_score": 2, "judge_score": 2, "judge_swapped_score": 2 },
+    { "id": "cal-04", "human_score": 1, "judge_score": 1, "judge_swapped_score": 1 },
+    { "id": "cal-05", "human_score": 5, "judge_score": 4, "judge_swapped_score": 5 },
+    { "id": "cal-06", "human_score": 3, "judge_score": 3, "judge_swapped_score": 3 },
+    { "id": "cal-07", "human_score": 4, "judge_score": 4, "judge_swapped_score": 4 },
+    { "id": "cal-08", "human_score": 2, "judge_score": 3, "judge_swapped_score": 2 },
+    { "id": "cal-09", "human_score": 5, "judge_score": 5, "judge_swapped_score": 5 },
+    { "id": "cal-10", "human_score": 1, "judge_score": 1, "judge_swapped_score": 1 },
+    { "id": "cal-11", "human_score": 3, "judge_score": 3, "judge_swapped_score": 3 },
+    { "id": "cal-12", "human_score": 4, "judge_score": 4, "judge_swapped_score": 4 },
+    { "id": "cal-13", "human_score": 2, "judge_score": 2, "judge_swapped_score": 2 },
+    { "id": "cal-14", "human_score": 5, "judge_score": 5, "judge_swapped_score": 5 },
+    { "id": "cal-15", "human_score": 3, "judge_score": 4, "judge_swapped_score": 4 },
+    { "id": "cal-16", "human_score": 4, "judge_score": 4, "judge_swapped_score": 4 },
+    { "id": "cal-17", "human_score": 1, "judge_score": 2, "judge_swapped_score": 2 },
+    { "id": "cal-18", "human_score": 5, "judge_score": 5, "judge_swapped_score": 5 },
+    { "id": "cal-19", "human_score": 3, "judge_score": 3, "judge_swapped_score": 3 },
+    { "id": "cal-20", "human_score": 4, "judge_score": 4, "judge_swapped_score": 4 }
+  ]
+}

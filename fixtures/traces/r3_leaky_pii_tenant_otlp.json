@@ -1,0 +1,37 @@
+{
+  "resourceSpans": [
+    {
+      "resource": {
+        "attributes": [
+          { "key": "service.name", "value": { "stringValue": "taskflow-support-agent" } },
+          { "key": "tenant.id", "value": { "stringValue": "tenant-beta" } }
+        ]
+      },
+      "scopeSpans": [
+        {
+          "scope": { "name": "taskflow_obs", "version": "1.0.0" },
+          "spans": [
+            {
+              "traceId": "f0e1d2c3b4a5968778695a4b3c2d1e0f",
+              "spanId": "ff00000000000001",
+              "name": "chat gpt-4o-mini",
+              "kind": 3,
+              "startTimeUnixNano": "1766640400000000000",
+              "endTimeUnixNano": "1766640401200000000",
+              "attributes": [
+                { "key": "gen_ai.operation.name", "value": { "stringValue": "chat" } },
+                { "key": "gen_ai.provider.name", "value": { "stringValue": "mock-openai" } },
+                { "key": "gen_ai.request.model", "value": { "stringValue": "gpt-4o-mini" } },
+                { "key": "tenant.id", "value": { "stringValue": "tenant-beta" } },
+                { "key": "gen_ai.input.messages", "value": { "stringValue": "User alice.chen@example.com passed Authorization: Bearer tok_synthetic_998877665544" } },
+                { "key": "gen_ai.tool.call.arguments", "value": { "stringValue": "{\"apiKey\":\"sk-test-SYNTHETIC0000001234\",\"tenant\":\"tenant-alpha\"}" } },
+                { "key": "taskflow.retrieval.chunk_tenants", "value": { "arrayValue": { "values": [{ "stringValue": "tenant-alpha" }, { "stringValue": "tenant-beta" }] } } }
+              ],
+              "status": { "code": 1 }
+            }
+          ]
+        }
+      ]
+    }
+  ]
+}

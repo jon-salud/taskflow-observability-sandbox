@@ -1,0 +1,12 @@
+{
+  "min_faithfulness": 0.85,
+  "max_faithfulness_drop": 0.05,
+  "max_token_cost_spike_ratio": 0.20,
+  "min_rag_chunk_score": 0.45,
+  "max_tool_calls_per_trace": 3,
+  "max_input_tokens_per_trace": 12000,
+  "max_ttft_seconds": 2.0,
+  "max_context_saturation_ratio": 0.85,
+  "min_judge_within_one_ratio": 0.90,
+  "min_judge_weighted_kappa": 0.70
+}

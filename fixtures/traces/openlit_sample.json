@@ -1,0 +1,19 @@
+{
+  "convention": "openlit",
+  "sdk_version": "1.45.0",
+  "spans": [
+    {
+      "traceId": "22223333444455556666777788889999",
+      "spanId": "ee00000000000001",
+      "name": "chat gpt-4o-mini",
+      "attributes": {
+        "gen_ai.operation.name": "chat",
+        "gen_ai.system": "openai",
+        "gen_ai.request.model": "gpt-4o-mini",
+        "gen_ai.usage.input_tokens": 510,
+        "gen_ai.usage.output_tokens": 110,
+        "gen_ai.response.finish_reasons": ["stop"]
+      }
+    }
+  ]
+}
